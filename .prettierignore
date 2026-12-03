@@ -1,0 +1,4 @@
+# Arquivos gerados ou mantidos por ferramentas externas
+pnpm-lock.yaml
+skills-lock.json
+.agents/

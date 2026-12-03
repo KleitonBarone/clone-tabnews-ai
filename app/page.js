@@ -14,7 +14,9 @@ async function fetchPublishedCount() {
   });
 
   if (!response.ok) {
-    throw new Error(`TabNews count request failed with HTTP ${response.status}`);
+    throw new Error(
+      `TabNews count request failed with HTTP ${response.status}`,
+    );
   }
 
   const total = response.headers.get("x-pagination-total-rows");
