@@ -16,7 +16,9 @@ export default function OpeningConfetti() {
       return;
     }
 
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
     if (motionPreference.matches) {
       return;
     }
