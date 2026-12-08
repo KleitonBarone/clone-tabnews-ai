@@ -15,6 +15,8 @@ Abra http://localhost:8000. No Codespaces, use o link da porta 8000.
 
 Para produção, execute `pnpm build` e depois `pnpm start`.
 
+Para rodar os testes, execute `pnpm test`. O comando faz o build, sobe o servidor de produção na porta 8001, roda o Vitest e desliga o servidor no fim.
+
 Para verificar o código com ESLint, execute `pnpm lint`. Para formatar com Prettier, execute `pnpm format`; `pnpm format:check` só verifica.
 
 O `pnpm install` ativa um hook de pre-commit que roda o ESLint e o Prettier nos arquivos do commit. Correções automáticas entram no commit; erros que não podem ser corrigidos bloqueiam o commit.
