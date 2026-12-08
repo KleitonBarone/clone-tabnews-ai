@@ -37,8 +37,8 @@ jobs:
           HUSKY: 0
       - run: pnpm format:check
 
-  tests:
-    name: Testes
+  vitest:
+    name: Vitest
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
