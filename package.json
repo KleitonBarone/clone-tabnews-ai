@@ -3,7 +3,10 @@
   "private": true,
   "packageManager": "pnpm@10.34.9",
   "scripts": {
-    "dev": "next dev --port 8000",
+    "dev": "node infra/scripts/dev.mjs",
+    "services:up": "docker compose -f infra/compose.yaml up -d",
+    "services:stop": "docker compose -f infra/compose.yaml stop",
+    "services:down": "docker compose -f infra/compose.yaml down",
     "build": "next build",
     "start": "next start --port 8000",
     "test": "next build && vitest run",
@@ -14,11 +17,13 @@
   },
   "dependencies": {
     "next": "16.4.6",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-confetti": "^6.4.0",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@vitest/eslint-plugin": "^1.6.28",
     "eslint": "^10.16.0",
     "eslint-config-next": "16.4.6",
     "eslint-config-prettier": "^10.1.9",
