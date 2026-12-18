@@ -13,6 +13,14 @@ pnpm dev
 
 Abra http://localhost:8000. No Codespaces, use o link da porta 8000.
 
+O banco local é um PostgreSQL 19.0 no Docker, com as credenciais em `.env.development`. O `pnpm dev` sobe o banco antes do Next e remove o container quando o Next para, por exemplo com Ctrl+C. Para controlar o banco à parte:
+
+```bash
+pnpm services:up    # sobe o container em segundo plano
+pnpm services:stop  # para o container sem apagá-lo
+pnpm services:down  # remove o container e a rede
+```
+
 Para produção, execute `pnpm build` e depois `pnpm start`.
 
 Para rodar os testes, execute `pnpm test`. O comando faz o build, sobe o servidor de produção na porta 8001, roda o Vitest e desliga o servidor no fim.
