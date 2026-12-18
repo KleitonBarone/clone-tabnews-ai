@@ -21,6 +21,8 @@ pnpm services:stop  # para o container sem apagá-lo
 pnpm services:down  # remove o container e a rede
 ```
 
+Fora do ambiente local, defina `DATABASE_URL` (`postgres://usuario:senha@host:porta/banco`). Se for uma URL válida, ela tem precedência sobre as variáveis `POSTGRES_*`. A conexão usa SSL e verifica o certificado do servidor, a menos que a URL diga outra coisa com `sslmode`, por exemplo `?sslmode=disable`.
+
 Para produção, execute `pnpm build` e depois `pnpm start`.
 
 Para rodar os testes, execute `pnpm test`. O comando faz o build, sobe o banco e o servidor de produção na porta 8001, roda o Vitest e desliga os dois no fim. Se o banco já estava rodando, por exemplo pelo `pnpm dev`, ele continua de pé.

@@ -1,15 +1,8 @@
 import { Client } from "pg";
 
 // Runs one query on its own connection and closes the connection afterwards.
-// The connection settings come from the POSTGRES_* environment variables.
 export async function query(queryConfig) {
-  const client = new Client({
-    host: process.env.POSTGRES_HOST,
-    port: process.env.POSTGRES_PORT,
-    user: process.env.POSTGRES_USER,
-    password: process.env.POSTGRES_PASSWORD,
-    database: process.env.POSTGRES_DB,
-  });
+  const client = new Client(connectionConfig(process.env));
 
   await client.connect();
   try {
@@ -17,4 +10,33 @@ export async function query(queryConfig) {
   } finally {
     await client.end();
   }
+}
+
+// Builds the connection settings from the environment. A valid DATABASE_URL
+// (postgres:// or postgresql://) takes precedence over the POSTGRES_*
+// variables. With DATABASE_URL, SSL is on and verifies the server certificate
+// unless the URL's sslmode says otherwise, for example ?sslmode=disable.
+export function connectionConfig(env) {
+  if (isPostgresUrl(env.DATABASE_URL)) {
+    return { connectionString: env.DATABASE_URL, ssl: true };
+  }
+
+  if (env.DATABASE_URL) {
+    console.warn(
+      "DATABASE_URL is not a valid postgres:// URL; using the POSTGRES_* variables.",
+    );
+  }
+
+  return {
+    host: env.POSTGRES_HOST,
+    port: env.POSTGRES_PORT,
+    user: env.POSTGRES_USER,
+    password: env.POSTGRES_PASSWORD,
+    database: env.POSTGRES_DB,
+  };
+}
+
+function isPostgresUrl(value) {
+  const protocol = URL.parse(value ?? "")?.protocol;
+  return protocol === "postgres:" || protocol === "postgresql:";
 }
