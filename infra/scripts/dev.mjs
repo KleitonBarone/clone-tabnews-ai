@@ -1,17 +1,9 @@
 // Runs `next dev` with the local database: starts the database first and
 // removes it when the dev server stops (Ctrl+C, a kill signal or a crash).
 // Used by `pnpm dev`; extra arguments are passed on to `next dev`.
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
-
-function runServices(command) {
-  // The shell lets Windows find docker when it is a .cmd shim.
-  const result = spawnSync(`pnpm services:${command}`, {
-    stdio: "inherit",
-    shell: true,
-  });
-  return result.status ?? 1;
-}
+import { runServices } from "./services.mjs";
 
 if (runServices("up") !== 0) {
   process.exit(1);

@@ -23,7 +23,7 @@ pnpm services:down  # remove o container e a rede
 
 Para produção, execute `pnpm build` e depois `pnpm start`.
 
-Para rodar os testes, execute `pnpm test`. O comando faz o build, sobe o servidor de produção na porta 8001, roda o Vitest e desliga o servidor no fim.
+Para rodar os testes, execute `pnpm test`. O comando faz o build, sobe o banco e o servidor de produção na porta 8001, roda o Vitest e desliga os dois no fim. Se o banco já estava rodando, por exemplo pelo `pnpm dev`, ele continua de pé.
 
 Para verificar o código com ESLint, execute `pnpm lint`. Para formatar com Prettier, execute `pnpm format`; `pnpm format:check` só verifica.
 
